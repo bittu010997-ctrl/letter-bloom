@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter Bloom 🌸</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/compose.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Homemade+Apple&family=Sacramento&family=Cormorant+Upright:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══ AUTH PAGE ══ -->
+<div id="page-auth" class="page active">
+  <div class="garden-bg">
+    <div class="garden-corner tl">🌿</div>
+    <div class="garden-corner tr">🌿</div>
+    <div class="garden-corner bl">🌸</div>
+    <div class="garden-corner br">🌸</div>
+    <div id="petals"></div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <span class="auth-bloom">🌸</span>
+      <div class="auth-title">Letter Bloom</div>
+      <div class="auth-sub">where words find their wings</div>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="authTab(this,'sign-in')">Sign In</div>
+      <div class="auth-tab" onclick="authTab(this,'sign-up')">Sign Up</div>
+    </div>
+    <div id="sign-in">
+      <div class="auth-field">
+        <label class="auth-label">Email Address</label>
+        <input class="auth-input" type="email" placeholder="yourname@mail.com" id="auth-email">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Password</label>
+        <input class="auth-input" type="password" placeholder="···········">
+      </div>
+      <button class="auth-btn" onclick="goHome()">Enter the Garden ❧</button>
+    </div>
+    <div id="sign-up" style="display:none">
+      <div class="auth-field">
+        <label class="auth-label">Your Name</label>
+        <input class="auth-input" type="text" placeholder="As you'd like to be known">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Email Address</label>
+        <input class="auth-input" type="email" placeholder="yourname@mail.com">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Password</label>
+        <input class="auth-input" type="password" placeholder="···········">
+      </div>
+      <button class="auth-btn" onclick="goHome()">Begin Your Story ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOME PAGE ══ -->
+<div id="page-home" class="page">
+  <div class="home-nav">
+    <div class="home-nav-logo">🌸 Letter Bloom</div>
+    <div class="home-nav-actions">
+      <button class="nav-btn" onclick="goAuth()">Sign Out</button>
+      <button class="nav-btn primary" onclick="goCompose()">✦ Write a Letter</button>
+    </div>
+  </div>
+  <div style="overflow-y:auto;flex:1;">
+    <div class="home-hero">
+      <div class="avatar">🌸</div>
+      <div class="hero-text">
+        <h2>Good evening, dear</h2>
+        <p id="home-email-display">your letters await</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Letters Sent</div></div>
+        <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Letters Received</div></div>
+        <div class="stat-card"><div class="stat-num">1</div><div class="stat-label">Sealed Away</div></div>
+      </div>
+    </div>
+
+    <div class="home-section">
+      <div class="section-title">Received Letters</div>
+      <div class="letters-grid">
+        <div class="letter-card">
+          <div class="letter-card-head">
+            <div class="letter-card-title">From: Amara</div>
+            <div class="letter-timer"><div class="timer-dot-sm"></div> 2d 14h</div>
+          </div>
+          <div class="letter-card-meta">Received · May 1, 2026</div>
+          <div class="letter-seal-badge">🔒 Sealed until timer</div>
+        </div>
+        <div class="letter-card">
+          <div class="letter-card-head">
+            <div class="letter-card-title">From: Riya</div>
+            <div class="letter-timer open-timer"><div class="timer-dot-sm green"></div> Open</div>
+          </div>
+          <div class="letter-card-meta">Received · Apr 28, 2026</div>
+          <div class="letter-seal-badge green-badge">🌸 Ready to read</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-section">
+      <div class="section-title">Letters I've Written</div>
+      <div class="letters-grid">
+        <div class="letter-card">
+          <div class="letter-card-head">
+            <div class="letter-card-title">To: My Future Self</div>
+            <div class="letter-timer"><div class="timer-dot-sm"></div> 364d</div>
+          </div>
+          <div class="letter-card-meta">Sent · May 3, 2026 · Opens May 3, 2027</div>
+          <div class="letter-seal-badge">🔐 Only you can open</div>
+        </div>
+        <div class="letter-card">
+          <div class="letter-card-head">
+            <div class="letter-card-title">To: Mia</div>
+            <div class="letter-timer"><div class="timer-dot-sm"></div> 5h 20m</div>
+          </div>
+          <div class="letter-card-meta">Sent · May 3, 2026</div>
+          <div class="letter-seal-badge">✉️ Delivered · Cannot edit</div>
+        </div>
+        <div class="letter-card">
+          <div class="letter-card-head">
+            <div class="letter-card-title">To: Lena</div>
+            <div class="letter-timer open-timer"><div class="timer-dot-sm green"></div> Opened</div>
+          </div>
+          <div class="letter-card-meta">Apr 15, 2026 · She has read it ✓</div>
+          <div class="letter-seal-badge green-badge">🌿 Delivered & read</div>
+        </div>
+        <div class="letter-card new-card" onclick="goCompose()">
+          <div class="new-card-inner">
+            <div class="new-card-icon">✦</div>
+            <div class="new-card-text">Write New Letter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-section" style="padding-bottom:48px">
+      <div class="section-title">Drafts</div>
+      <div class="letters-grid">
+        <div class="letter-card draft-card">
+          <div class="letter-card-head">
+            <div class="letter-card-title">Untitled Draft</div>
+            <div style="font-size:11px;color:var(--ink-soft)">Draft</div>
+          </div>
+          <div class="letter-card-meta">Last edited · May 2, 2026</div>
+          <div class="letter-seal-badge" style="cursor:pointer" onclick="goCompose()">📝 Continue writing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPOSE PAGE ══ -->
+<div id="page-compose" class="page">
+  <div class="compose-header">
+    <button class="hdr-btn" onclick="goHome()">← Home</button>
+    <div class="compose-divider"></div>
+    <div class="compose-header-logo">Letter Bloom 🌸</div>
+    <div class="compose-divider"></div>
+    <div class="timer-display">
+      <div class="timer-dot"></div>
+      <span class="timer-glyph">⏳</span>
+      <span class="timer-val" id="composeTimer">25:00</span>
+    </div>
+    <div class="compose-actions">
+      <button class="hdr-btn" onclick="toggleHW()">✒️ Handwrite</button>
+      <button class="hdr-btn" onclick="clearCanvas()">↺ Undo</button>
+      <button class="hdr-btn" id="draftBtn" onclick="saveDraft()">Save Draft</button>
+      <button class="hdr-btn send-btn" onclick="document.getElementById('sendModal').classList.add('show')">Seal & Send ✉️</button>
+    </div>
+  </div>
+
+  <div class="compose-layout">
+    <!-- LEFT PANEL -->
+    <div class="panel-left">
+      <div class="panel-section">
+        <div class="panel-label">Paper</div>
+        <div class="paper-grid" id="paperGrid">
+          <div class="psw p-cream active" onclick="setPaper(this,'#FAF4E8')"><span>Cream</span></div>
+          <div class="psw p-parchment" onclick="setPaper(this,'linear-gradient(135deg,#EDE0C4,#d4c09a)')"><span>Parchment</span></div>
+          <div class="psw p-vintage" onclick="setPaper(this,'linear-gradient(135deg,#E8D4A0,#c9a96e)')"><span>Vintage</span></div>
+          <div class="psw p-coffee" onclick="setPaper(this,'#C8A870')"><span>Coffee</span></div>
+          <div class="psw p-burnt" onclick="setPaper(this,'linear-gradient(135deg,#8b5e3c,#3d2010)')"><span>Burnt</span></div>
+          <div class="psw p-blush" onclick="setPaper(this,'linear-gradient(135deg,#FAD4D4,#f0b8b8)')"><span>Blush</span></div>
+          <div class="psw p-rose" onclick="setPaper(this,'linear-gradient(135deg,#EEC4D0,#d4a0b4)')"><span>Rose</span></div>
+          <div class="psw p-lavender" onclick="setPaper(this,'linear-gradient(135deg,#DDD4F0,#c4b8e0)')"><span>Lavender</span></div>
+          <div class="psw p-sage" onclick="setPaper(this,'linear-gradient(135deg,#D4E8D4,#b8d4b8)')"><span>Sage</span></div>
+          <div class="psw p-midnight" onclick="setPaper(this,'linear-gradient(135deg,#1a1a3e,#0d0d20)')"><span>Midnight</span></div>
+          <div class="psw p-lipstain" onclick="setPaper(this,'#FAF4E8')"><span>Lip Stain</span></div>
+          <div class="psw p-crumpled" onclick="setPaper(this,'#E8DCC8')"><span>Crumpled</span></div>
+          <div class="psw p-lined" onclick="setPaper(this,'#FAF4E8')"><span>Lined</span></div>
+          <div class="psw p-watercolor" onclick="setPaper(this,'linear-gradient(135deg,#c4c8f0,#f0c4c4,#c4f0d0)')"><span>Watercolor</span></div>
+          <div class="psw p-sepia" onclick="setPaper(this,'linear-gradient(135deg,#C8B090,#a08060)')"><span>Sepia</span></div>
+          <div class="psw p-floral" onclick="setPaper(this,'#FAF4E8')"><span>Floral</span></div>
+          <div class="psw p-kraft" onclick="setPaper(this,'linear-gradient(135deg,#B8906A,#8b6840)')"><span>Kraft</span></div>
+          <div class="psw p-white" onclick="setPaper(this,'#ffffff')"><span>White</span></div>
+          <div class="psw p-golden" onclick="setPaper(this,'linear-gradient(135deg,#E8D080,#c8a840)')"><span>Golden</span></div>
+          <div class="psw p-galaxy" onclick="setPaper(this,'linear-gradient(135deg,#0d0d2e,#1a1040,#2d1040)')"><span>Galaxy</span></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-label">Typeface</div>
+        <div class="font-list">
+          <div class="fnt active" style="font-family:'IM Fell English',serif" onclick="setFont(this,'IM Fell English, serif')">IM Fell English</div>
+          <div class="fnt" style="font-family:'Cormorant Upright',serif;font-size:16px" onclick="setFont(this,'Cormorant Upright, serif')">Cormorant Upright</div>
+          <div class="fnt" style="font-family:'Homemade Apple',cursive;font-size:12px" onclick="setFont(this,'Homemade Apple, cursive')">Handwritten</div>
+          <div class="fnt" style="font-family:'Sacramento',cursive" onclick="setFont(this,'Sacramento, cursive')">Sacramento Script</div>
+          <div class="fnt" style="font-family:Georgia,serif" onclick="setFont(this,'Georgia, serif')">Georgia</div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-label">Style</div>
+        <div class="tools-row">
+          <div class="tool-btn" onclick="this.classList.toggle('active')"><b>B</b></div>
+          <div class="tool-btn" onclick="this.classList.toggle('active')"><i>I</i></div>
+          <div class="tool-btn" onclick="this.classList.toggle('active')"><u>U</u></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-label">Ink</div>
+        <div class="color-row">
+          <div class="cdot active" style="background:#2C1F0E" onclick="setInk(this,'#2C1F0E')"></div>
+          <div class="cdot" style="background:#5E5C2D" onclick="setInk(this,'#5E5C2D')"></div>
+          <div class="cdot" style="background:#A16A84" onclick="setInk(this,'#A16A84')"></div>
+          <div class="cdot" style="background:#5C3D1E" onclick="setInk(this,'#5C3D1E')"></div>
+          <div class="cdot" style="background:#999A57" onclick="setInk(this,'#999A57')"></div>
+          <div class="cdot" style="background:#FC9C51" onclick="setInk(this,'#FC9C51')"></div>
+          <div class="cdot" style="background:#1a1a3e" onclick="setInk(this,'#1a1a3e')"></div>
+          <div class="cdot" style="background:#ffffff;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.2)" onclick="setInk(this,'#ffffff')"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="canvas-wrap">
+      <div class="letter-paper" id="letterPaper">
+        <canvas id="hwCanvas"></canvas>
+        <div class="sticker-on-paper" style="top:10px;right:52px;transform:rotate(14deg)">🌸</div>
+        <div class="sticker-on-paper" style="bottom:70px;left:10px;transform:rotate(-8deg)">🍃</div>
+        <div class="letter-top">
+          <div class="letter-date-txt" id="letterDateDisplay"></div>
+          <div class="wax-seal" title="Wax seal">🌸</div>
+        </div>
+        <div class="letter-body">
+          <div class="letter-salut" contenteditable="true">Dear _______,</div>
+          <textarea class="letter-text" id="letterText" placeholder="Begin here, where no word is too small and no feeling too large…&#10;&#10;Write what your heart has been carrying."></textarea>
+          <div class="letter-sign" contenteditable="true">With love, _______</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="panel-right">
+      <div class="rtabs">
+        <div class="rtab active" onclick="switchRTab(this,'rt-stickers')">Elements</div>
+        <div class="rtab" onclick="switchRTab(this,'rt-media')">Media</div>
+        <div class="rtab" onclick="switchRTab(this,'rt-pen')">Pen</div>
+      </div>
+
+      <div class="rtab-content active" id="rt-stickers">
+        <div class="sticker-pack">
+          <div class="pack-title">🌿 Botanicals</div>
+          <div class="pack-grid">
+            <div class="sticker-item" onclick="addSticker('🌸')">🌸</div>
+            <div class="sticker-item" onclick="addSticker('🌷')">🌷</div>
+            <div class="sticker-item" onclick="addSticker('🌹')">🌹</div>
+            <div class="sticker-item" onclick="addSticker('🌺')">🌺</div>
+            <div class="sticker-item" onclick="addSticker('🌼')">🌼</div>
+            <div class="sticker-item" onclick="addSticker('🌻')">🌻</div>
+            <div class="sticker-item" onclick="addSticker('🍃')">🍃</div>
+            <div class="sticker-item" onclick="addSticker('🍂')">🍂</div>
+            <div class="sticker-item" onclick="addSticker('🌿')">🌿</div>
+            <div class="sticker-item" onclick="addSticker('🌾')">🌾</div>
+            <div class="sticker-item" onclick="addSticker('🍀')">🍀</div>
+            <div class="sticker-item" onclick="addSticker('🌱')">🌱</div>
+          </div>
+        </div>
+        <div class="sticker-pack">
+          <div class="pack-title">📮 Vintage</div>
+          <div class="pack-grid">
+            <div class="sticker-item" onclick="addSticker('🕊️')">🕊️</div>
+            <div class="sticker-item" onclick="addSticker('💌')">💌</div>
+            <div class="sticker-item" onclick="addSticker('🪶')">🪶</div>
+            <div class="sticker-item" onclick="addSticker('🗝️')">🗝️</div>
+            <div class="sticker-item" onclick="addSticker('📮')">📮</div>
+            <div class="sticker-item" onclick="addSticker('🖋️')">🖋️</div>
+            <div class="sticker-item" onclick="addSticker('📜')">📜</div>
+            <div class="sticker-item" onclick="addSticker('🕰️')">🕰️</div>
+            <div class="sticker-item" onclick="addSticker('🎻')">🎻</div>
+            <div class="sticker-item" onclick="addSticker('🏮')">🏮</div>
+            <div class="sticker-item" onclick="addSticker('🕯️')">🕯️</div>
+            <div class="sticker-item" onclick="addSticker('📎')">📎</div>
+          </div>
+        </div>
+        <div class="sticker-pack">
+          <div class="pack-title">🌙 Dreamland</div>
+          <div class="pack-grid">
+            <div class="sticker-item" onclick="addSticker('🌙')">🌙</div>
+            <div class="sticker-item" onclick="addSticker('⭐')">⭐</div>
+            <div class="sticker-item" onclick="addSticker('✨')">✨</div>
+            <div class="sticker-item" onclick="addSticker('☁️')">☁️</div>
+            <div class="sticker-item" onclick="addSticker('🦋')">🦋</div>
+            <div class="sticker-item" onclick="addSticker('🌠')">🌠</div>
+            <div class="sticker-item" onclick="addSticker('🌊')">🌊</div>
+            <div class="sticker-item" onclick="addSticker('🌅')">🌅</div>
+            <div class="sticker-item" onclick="addSticker('🏔️')">🏔️</div>
+            <div class="sticker-item" onclick="addSticker('🌌')">🌌</div>
+            <div class="sticker-item" onclick="addSticker('🔮')">🔮</div>
+            <div class="sticker-item" onclick="addSticker('🧿')">🧿</div>
+          </div>
+        </div>
+        <div class="sticker-pack">
+          <div class="pack-title">📬 Stamps</div>
+          <div class="pack-grid">
+            <div class="sticker-item" onclick="addSticker('🏯')">🏯</div>
+            <div class="sticker-item" onclick="addSticker('🗼')">🗼</div>
+            <div class="sticker-item" onclick="addSticker('🦢')">🦢</div>
+            <div class="sticker-item" onclick="addSticker('🌺')">🌺</div>
+            <div class="sticker-item" onclick="addSticker('🦋')">🦋</div>
+            <div class="sticker-item" onclick="addSticker('🐟')">🐟</div>
+            <div class="sticker-item" onclick="addSticker('🌙')">🌙</div>
+            <div class="sticker-item" onclick="addSticker('🐇')">🐇</div>
+          </div>
+        </div>
+        <div class="sticker-pack">
+          <div class="pack-title">✦ Words</div>
+          <div class="pack-grid" style="grid-template-columns:repeat(2,1fr)">
+            <div class="sticker-item phrase-sticker" onclick="addTextSticker(this)" data-text="Stay Soft">Stay Soft</div>
+            <div class="sticker-item phrase-sticker" onclick="addTextSticker(this)" data-text="Little Dreamer">Little Dreamer</div>
+            <div class="sticker-item phrase-sticker" onclick="addTextSticker(this)" data-text="Daydreams">Daydreams</div>
+            <div class="sticker-item phrase-sticker" onclick="addTextSticker(this)" data-text="Old Soul">Old Soul</div>
+            <div class="sticker-item phrase-sticker" onclick="addTextSticker(this)" data-text="Ethereal Days">Ethereal Days</div>
+            <div class="sticker-item phrase-sticker" onclick="addTextSticker(this)" data-text="Forever">Forever</div>
+            <div class="sticker-item phrase-sticker" onclick="addTextSticker(this)" data-text="Take It Slow">Take It Slow</div>
+            <div class="sticker-item phrase-sticker" onclick="addTextSticker(this)" data-text="My Darling">My Darling</div>
+          </div>
+        </div>
+        <div class="sticker-pack">
+          <div class="pack-title">🐻 Cozy Bears</div>
+          <div class="pack-grid">
+            <div class="sticker-item" onclick="addSticker('🐻')">🐻</div>
+            <div class="sticker-item" onclick="addSticker('☕')">☕</div>
+            <div class="sticker-item" onclick="addSticker('🧸')">🧸</div>
+            <div class="sticker-item" onclick="addSticker('🍵')">🍵</div>
+            <div class="sticker-item" onclick="addSticker('📚')">📚</div>
+            <div class="sticker-item" onclick="addSticker('🧁')">🧁</div>
+            <div class="sticker-item" onclick="addSticker('🍎')">🍎</div>
+            <div class="sticker-item" onclick="addSticker('🫖')">🫖</div>
+          </div>
+        </div>
+        <div class="sticker-pack">
+          <div class="pack-title">📖 Study Aesthetic</div>
+          <div class="pack-grid">
+            <div class="sticker-item" onclick="addSticker('💻')">💻</div>
+            <div class="sticker-item" onclick="addSticker('📓')">📓</div>
+            <div class="sticker-item" onclick="addSticker('🎧')">🎧</div>
+            <div class="sticker-item" onclick="addSticker('⌚')">⌚</div>
+            <div class="sticker-item" onclick="addSticker('🖊️')">🖊️</div>
+            <div class="sticker-item" onclick="addSticker('📐')">📐</div>
+            <div class="sticker-item" onclick="addSticker('📱')">📱</div>
+            <div class="sticker-item" onclick="addSticker('🕶️')">🕶️</div>
+          </div>
+        </div>
+        <div class="sticker-pack">
+          <div class="pack-title">🎀 Fashion</div>
+          <div class="pack-grid">
+            <div class="sticker-item" onclick="addSticker('🎀')">🎀</div>
+            <div class="sticker-item" onclick="addSticker('👒')">👒</div>
+            <div class="sticker-item" onclick="addSticker('👗')">👗</div>
+            <div class="sticker-item" onclick="addSticker('👜')">👜</div>
+            <div class="sticker-item" onclick="addSticker('🌂')">🌂</div>
+            <div class="sticker-item" onclick="addSticker('🎸')">🎸</div>
+            <div class="sticker-item" onclick="addSticker('🚲')">🚲</div>
+            <div class="sticker-item" onclick="addSticker('📷')">📷</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rtab-content" id="rt-media">
+        <div class="media-drop" onclick="document.getElementById('photoIn').click()">
+          <div class="media-drop-icon">📸</div>
+          <div class="media-drop-text">Add Photos</div>
+        </div>
+        <div class="media-drop" onclick="document.getElementById('videoIn').click()">
+          <div class="media-drop-icon">🎞️</div>
+          <div class="media-drop-text">Add Videos</div>
+        </div>
+        <input type="file" id="photoIn" accept="image/*" style="display:none" onchange="addPhotoToLetter(event)">
+        <input type="file" id="videoIn" accept="video/*" style="display:none">
+        <div style="padding:8px 12px">
+          <div class="panel-label">Added Media</div>
+          <div id="mediaThumbs" style="display:flex;flex-wrap:wrap;gap:5px;min-height:50px">
+            <div class="media-empty">Photos & videos appear here</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rtab-content" id="rt-pen">
+        <div style="padding:12px">
+          <div class="panel-label">Pen Mode</div>
+          <div class="pen-tools">
+            <div class="pen-tool active" onclick="setPenMode(this,'pen')">✒️ Pen</div>
+            <div class="pen-tool" onclick="setPenMode(this,'brush')">🖌️ Brush</div>
+            <div class="pen-tool" onclick="setPenMode(this,'eraser')">🗑️ Erase</div>
+          </div>
+          <div class="panel-label" style="margin-top:10px">Size</div>
+          <div class="pen-sizes-row">
+            <div class="pen-sz active" style="width:7px;height:7px" onclick="setPenSz(this,2)"></div>
+            <div class="pen-sz" style="width:11px;height:11px" onclick="setPenSz(this,5)"></div>
+            <div class="pen-sz" style="width:16px;height:16px" onclick="setPenSz(this,9)"></div>
+            <div class="pen-sz" style="width:22px;height:22px" onclick="setPenSz(this,16)"></div>
+          </div>
+          <div class="panel-label" style="margin-top:10px">Color</div>
+          <div class="pen-colors">
+            <div class="pen-cdot active" style="background:#2C1F0E" onclick="setPenClr(this,'#2C1F0E')"></div>
+            <div class="pen-cdot" style="background:#A16A84" onclick="setPenClr(this,'#A16A84')"></div>
+            <div class="pen-cdot" style="background:#5E5C2D" onclick="setPenClr(this,'#5E5C2D')"></div>
+            <div class="pen-cdot" style="background:#FC9C51" onclick="setPenClr(this,'#FC9C51')"></div>
+            <div class="pen-cdot" style="background:#1a1a3e" onclick="setPenClr(this,'#1a1a3e')"></div>
+            <div class="pen-cdot" style="background:#b85c6e" onclick="setPenClr(this,'#b85c6e')"></div>
+          </div>
+          <div class="pen-hint">Activate handwriting mode with <b>✒️ Handwrite</b> in the top bar, then draw freely. Works with touch & mouse.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEND MODAL -->
+<div class="modal-overlay" id="sendModal">
+  <div class="modal" id="sendModalInner">
+    <div class="modal-title">Seal Your Letter</div>
+    <div class="modal-sub">Where shall this bloom find its way?</div>
+    <input class="modal-input" type="email" placeholder="Recipient's email address (or yours, for future self)" id="recipEmail">
+    <div class="modal-timer-wrap">
+      <select class="modal-select">
+        <option>Open immediately</option>
+        <option>After 1 hour</option>
+        <option>After 24 hours</option>
+        <option>After 3 days</option>
+        <option selected>After 1 week</option>
+        <option>After 1 month</option>
+        <option>After 6 months</option>
+        <option>After 1 year</option>
+        <option>After 5 years</option>
+      </select>
+    </div>
+    <div class="modal-rule">
+      Once sent, this letter cannot be edited or deleted by you.
+      If sending to another person, you will not be able to see it again — like a real letter.
+      If sending to yourself, you can only read it when the timer opens.
+    </div>
+    <div class="modal-enc">
+      <span>🔒</span>
+      <span class="modal-enc-text">End-to-end encrypted · Private link · Stored in recipient's email · Cannot be forwarded</span>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-back" onclick="document.getElementById('sendModal').classList.remove('show')">Back to Letter</button>
+      <button class="modal-send" onclick="sendLetter()">Send with Love ✦</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/stickers.js"></script>
+<script src="js/timer.js"></script>
+</body>
+</html>
